@@ -2115,10 +2115,6 @@ p:last-child {
     padding: 3rem 0.5rem;
   }
 
-  .forest-grid-section .container {
-    padding: 0 0.5rem;
-  }
-
   .hero {
     padding: 2rem 0 0;
   }
@@ -4424,13 +4420,8 @@ p:last-child {
 }
 
 @media (max-width: 768px) {
-  /* same 1rem side gutter as the ¿Qué árbol eres? section */
   .navidad {
-    padding: 3rem 0;
-  }
-
-  .navidad .container {
-    padding: 0 1rem;
+    padding: var(--section-padding-mobile);
   }
 }
 
@@ -4459,4 +4450,20 @@ p:last-child {
   max-height: 92vh;
   object-fit: contain;
   border-radius: var(--border-radius);
+}
+
+/* Phones: one 1rem side gutter everywhere. Sections and their .container both carried
+   side padding, which stacked to 52–64px and squeezed the content. */
+@media (max-width: 768px) {
+  section:has(> .container),
+  footer:has(> .container) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  section > .container,
+  footer > .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
