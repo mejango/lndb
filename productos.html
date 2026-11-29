@@ -6,7 +6,7 @@
   <title>Productos - Los Nombres del Bosque</title>
   <meta name="description" content="Descubre el libro Los Nombres del Bosque, crea tu propia arboleda y descarga una guía para ilustrar un mango.">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logos/favicon.png">
-  <link rel="stylesheet" href="css/styles.css?v=cart11">
+  <link rel="stylesheet" href="css/styles.css?v=cart13">
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -150,6 +150,10 @@
       <div class="tree-match-form" data-tree-match>
         <label class="sr-only" for="tree-match-text">Cuéntanos sobre ti</label>
         <textarea id="tree-match-text" rows="5" maxlength="1500" placeholder="Soy de las que escuchan más de lo que hablan, me gusta cuidar a los míos y…"></textarea>
+        <button type="button" class="tree-match-mic" data-tree-match-mic hidden aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+          <span data-mic-label>Hablar</span>
+        </button>
         <span class="btn-hint" data-tree-match-status>Escribe y el bosque responde mientras escribes · No guardamos lo que escribes</span>
       </div>
       <div class="tree-match-output">
@@ -285,6 +289,61 @@
           });
         }, 250); // ponytail: 250ms debounce; one Jev call per pause, not per keystroke
       });
+    })();
+
+    // Dictation for ¿Qué árbol eres? — press to start, press to stop. Native browser speech
+    // recognition; the button stays hidden where the browser has none (Firefox).
+    (function () {
+      var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var mic = document.querySelector('[data-tree-match-mic]');
+      if (!Recognition || !mic) return;
+      var input = document.getElementById('tree-match-text');
+      var label = mic.querySelector('[data-mic-label]');
+      var rec = new Recognition();
+      // ponytail: the browser API cannot detect the spoken language, so it listens in the
+      // device's language. True detection needs a server-side transcription service.
+      rec.lang = navigator.language || 'es-CO';
+      // Android Chrome repeats earlier phrases in continuous mode, so there it listens one
+      // phrase at a time; onend below starts the next phrase until the visitor presses stop.
+      rec.continuous = !/Android/i.test(navigator.userAgent);
+      rec.interimResults = true;
+      var listening = false, base = '';
+      function setListening(on) {
+        listening = on;
+        mic.classList.toggle('is-listening', on);
+        mic.setAttribute('aria-pressed', on);
+        label.textContent = on ? 'Detener' : 'Hablar';
+      }
+      function start() {
+        base = input.value.trim() ? input.value.trim() + ' ' : '';
+        try { rec.start(); } catch (err) { /* already running */ }
+      }
+      rec.onresult = function (e) {
+        var said = '';
+        for (var i = 0; i < e.results.length; i++) said += e.results[i][0].transcript;
+        input.value = (base + said.trim()).slice(0, input.maxLength);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      // Browsers end a session on their own after a pause; keep going until stop is pressed.
+      rec.onend = function () {
+        if (!listening) return;
+        if (input.value.length < input.maxLength) start();
+        else setListening(false);
+      };
+      rec.onerror = function (e) {
+        if (e.error === 'no-speech' || e.error === 'aborted') return;
+        setListening(false);
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') label.textContent = 'Micrófono bloqueado';
+      };
+      function stop() { setListening(false); rec.stop(); }
+      mic.hidden = false;
+      mic.addEventListener('click', function () {
+        if (listening) { stop(); return; }
+        setListening(true);
+        start();
+        window.lndbTrack('CTA Click', { props: { type: 'dictation', source: 'productos', placement: 'tree_match' } });
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden && listening) stop(); });
     })();
 
     // Track WhatsApp CTA clicks

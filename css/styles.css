@@ -1148,6 +1148,41 @@ p:last-child {
   border-color: var(--color-sage);
 }
 
+.tree-match-mic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 auto 0.75rem;
+  padding: 0.45rem 1.1rem;
+  border: 1.5px solid var(--color-sage);
+  border-radius: 50px;
+  background: none;
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tree-match-mic[hidden] {
+  display: none;
+}
+
+.tree-match-mic.is-listening {
+  background: var(--color-coral, #d9534f);
+  border-color: var(--color-coral, #d9534f);
+  color: #fff;
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  50% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-match-mic.is-listening { animation: none; }
+}
+
 .tree-match-output {
   display: grid;
   grid-template-columns: 1fr 260px;
@@ -4221,11 +4256,23 @@ p:last-child {
   color: var(--color-text-muted);
 }
 
+/* Three wide cards per row; a short last row is centred instead of leaving one card alone on the left. */
 .navidad-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
   text-align: left;
+}
+
+.navidad-card {
+  flex: 0 1 22rem;
+}
+
+@media (max-width: 768px) {
+  .navidad-card {
+    flex-basis: 100%;
+  }
 }
 
 .navidad-card {
