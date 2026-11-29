@@ -4424,8 +4424,13 @@ p:last-child {
 }
 
 @media (max-width: 768px) {
+  /* same 1rem side gutter as the ¿Qué árbol eres? section */
   .navidad {
-    padding: var(--section-padding-mobile);
+    padding: 3rem 0;
+  }
+
+  .navidad .container {
+    padding: 0 1rem;
   }
 }
 
