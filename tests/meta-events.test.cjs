@@ -157,3 +157,23 @@ test('unapproved statuses and verification failures never yield purchase', async
   }
   assert.equal((await server({failure:true}).request()).code, 502);
 });
+
+test('webhook purchase reaches Meta with the browser event id and no personal data', async () => {
+  const { sendPurchase } = require('../lib/meta-capi.cjs');
+  const crypto = require('node:crypto');
+  const calls = [];
+  const fetchImpl = async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true }; };
+  const transaction = { id: 'tx-1', reference: 'LNDB-C3-1-ab', amount_in_cents: 27300000, currency: 'COP', customer_email: 'private@example.com' };
+  const order = { transaction, lines: [{ sku: 'libro', qty: 2, name: 'Libro' }, { sku: 'fruto-caja', qty: 1 }], browser: { fbp: 'fb.1.1.2', userAgent: 'UA' }, domain: 'https://x' };
+  assert.equal(await sendPurchase(order, { env: {}, fetchImpl }), false); // no token: nothing sent
+  assert.equal(await sendPurchase({ ...order, browser: null }, { env: { META_CAPI_TOKEN: 't' }, fetchImpl }), false); // test checkout
+  assert.equal(calls.length, 0);
+  assert.equal(await sendPurchase(order, { env: { META_CAPI_TOKEN: 't' }, fetchImpl }), true);
+  const event = calls[0].body.data[0];
+  assert.equal(calls[0].url, 'https://graph.facebook.com/1660286355713579/events');
+  assert.equal(event.event_id, 'purchase-' + crypto.createHash('sha256').update('tx-1').digest('hex')); // lib/purchase-verification.cjs
+  assert.deepEqual(event.custom_data.contents, [{ id: 'lndb-book', quantity: 2 }, { id: 'lndb-fruto-caja', quantity: 1 }]);
+  assert.equal(event.custom_data.value, 273000);
+  assert.equal(JSON.stringify(calls[0].body).includes('private@example.com'), false);
+  assert.equal(await sendPurchase(order, { env: { META_CAPI_TOKEN: 't' }, fetchImpl: async () => { throw Error('down'); } }), false);
+});

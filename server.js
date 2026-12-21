@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const { createReceipt, purchaseHandler } = require('./lib/purchase-verification.cjs');
 const { listProducts, priceOrder } = require('./lib/catalog.cjs');
+const { sendPurchase } = require('./lib/meta-capi.cjs');
 
 // Load .env file if present (no extra dependency)
 try {
@@ -251,7 +252,16 @@ app.post('/api/checkout', express.json(), (req, res) => {
   }
 
   if (pendingOrders.size >= 1000) pendingOrders.delete(pendingOrders.keys().next().value);
-  pendingOrders.set(reference, order.lines);
+  // Meta's own browser cookies, kept so the webhook can report the purchase server-side.
+  const metaCookie = name => (new RegExp('(?:^|; )' + name + '=(fb\\.[\\w.-]{1,600})(?:;|$)').exec(req.headers.cookie || '') || [])[1];
+  pendingOrders.set(reference, {
+    lines: order.lines,
+    browser: !isTestMode && publicKey.startsWith('pub_prod_') ? {
+      fbp: metaCookie('_fbp'), fbc: metaCookie('_fbc'),
+      ip: (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.ip,
+      userAgent: req.headers['user-agent']
+    } : null
+  });
 
   res.json({
     reference,
@@ -424,8 +434,12 @@ app.post('/api/wompi-webhook', express.json(), async (req, res) => {
     // Parse quantity from reference (format: LNDB-Q<n>-<ts>-<rand>; legacy: LNDB-<ts>-<rand>)
     const qtyMatch = /^LNDB-([QC])(\d+)-/.exec(transaction.reference || '');
     const quantity = qtyMatch ? parseInt(qtyMatch[2], 10) : 1;
-    const lines = pendingOrders.get(transaction.reference);
+    const { lines, browser } = pendingOrders.get(transaction.reference) || {};
     pendingOrders.delete(transaction.reference);
+
+    // Not awaited: Meta being slow or down must not delay the confirmation email.
+    sendPurchase({ transaction, lines, browser, domain: process.env.DOMAIN || '' })
+      .then(sent => { if (sent) console.log('[meta-capi] Purchase sent:', transaction.reference); });
 
     // Send confirmation email
     const email = transaction.customer_email;
