@@ -58,17 +58,9 @@
         <p>Quizá reconozcas en ellos a alguien que amas. Quizá te reconozcas a ti. Abre este libro, nómbralos, dibújate, y deja que crezca tu propia arboleda del corazón.</p>
         </div>
         <button type="button" class="feed-more" data-more aria-expanded="false">Ver más</button>
-        <p class="product-price">$80.000 <span class="product-price-detail">+ envío $18.000</span>
-          <span class="qty-stepper" data-qty-stepper>
-            <button type="button" class="qty-stepper-btn" data-qty-minus aria-label="Disminuir cantidad">−</button>
-            <span class="qty-stepper-value" data-qty-value>1</span>
-            <button type="button" class="qty-stepper-btn" data-qty-plus aria-label="Aumentar cantidad">+</button>
-          </span>
-          <a href="#" class="discount-toggle" onclick="this.style.display='none';this.nextElementSibling.style.display='';this.nextElementSibling.querySelector('input').focus();return false">Tengo un código</a><span class="discount-field" style="display:none"><input type="text" data-discount-code placeholder="Código de descuento" class="discount-input" aria-label="Código de descuento"></span>
-        </p>
-        <p class="product-total" data-product-total><span class="product-total-label">Total:</span>$98.000</p>
+        <p class="product-price">$80.000 <span class="product-price-detail">+ envío $18.000 por pedido</span></p>
         <div class="product-actions">
-          <button class="btn btn-primary" data-checkout data-track-event="CTA Click" data-track-type="book" data-track-placement="product_detail">Comprar libro</button>
+          <button type="button" class="btn btn-primary" data-add-to-cart="libro" data-price="80000">Agregar al carrito · $80.000</button>
           <a href="https://wa.me/573013784227?text=Hola%2C%20quiero%20conocer%20el%20libro%20Los%20Nombres%20del%20Bosque" target="_blank" rel="noopener" class="btn btn-outline" data-whatsapp="libro">Escríbenos por WhatsApp</a>
         </div>
         <p class="buy-note">Pago seguro con Wompi</p>
@@ -179,7 +171,7 @@
 
   <script src="js/meta-events.js?v=meta1"></script>
   <script src="js/analytics.js?v=meta1"></script>
-  <script src="js/components.js?v=cta3"></script>
+  <script src="js/components.js?v=cta4"></script>
   <script src="https://checkout.wompi.co/widget.js"></script>
   <script src="js/checkout.js?v=cart3"></script>
   <script src="js/trees.js?v=match10"></script>

@@ -290,6 +290,18 @@
     return node;
   }
 
+  // Products with their own section on the page (the book) add to the same cart.
+  document.querySelectorAll('[data-add-to-cart]').forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', function () {
+      var sku = btn.dataset.addToCart;
+      setQty(sku, (cart[sku] || 0) + 1);
+      track('Add To Cart', { type: sku, placement: 'product_detail', amount: Number(btn.dataset.price) });
+      btn.textContent = 'Agregado ✓';
+      setTimeout(function () { btn.textContent = label; }, 1200);
+    });
+  });
+
   var grid = document.querySelector('[data-product-grid]');
   if (grid) {
     fetch('/api/products').then(function (r) { return r.json(); }).then(function (products) {
