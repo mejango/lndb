@@ -930,7 +930,7 @@ p:last-child {
 
 /* ===== PRODUCTS PAGE ===== */
 .product-title-section {
-  padding: 4rem 2rem 3rem;
+  padding: 1.25rem 2rem;
   background-color: var(--color-sage);
   color: var(--color-text-light);
   text-align: center;
@@ -938,21 +938,14 @@ p:last-child {
 
 .product-title-section h1 {
   color: var(--color-text-light);
-  margin-bottom: 0.25rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0;
 }
 
 .product-title-section .product-subtitle {
   font-family: var(--font-body);
-  font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--color-cream);
-  opacity: 0.85;
-}
-
-.product-title-section .product-intro {
-  max-width: 40rem;
-  margin: 0.75rem auto 0;
-  line-height: 1.7;
   color: var(--color-cream);
   opacity: 0.85;
 }
@@ -962,11 +955,14 @@ p:last-child {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.6rem;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 
 .product-quicklinks a {
-  padding: 0.45rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 1.1rem 0.3rem 0.3rem;
   border: 1.5px solid rgba(245, 237, 224, 0.6);
   border-radius: 50px;
   color: var(--color-text-light);
@@ -981,6 +977,15 @@ p:last-child {
 .product-quicklinks a:focus-visible {
   background-color: var(--color-cream);
   color: var(--color-forest);
+}
+
+/* each link carries a small round photo of what it leads to */
+.product-quicklinks img {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--color-cream);
 }
 
 /* quick links land below the sticky header, not under it */
@@ -4246,14 +4251,8 @@ p:last-child {
 
 .navidad-intro {
   max-width: 44rem;
-  margin: 1rem auto 2.5rem;
+  margin: 1rem auto 1rem;
   line-height: 1.8;
-}
-
-.navidad-note {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
 }
 
 /* Three wide cards per row; a short last row is centred instead of leaving one card alone on the left. */
@@ -4347,10 +4346,47 @@ p:last-child {
   max-width: 100%;
 }
 
-/* price + button sit at the bottom so cards in a row line up */
-.navidad-card-body .product-price {
+/* the button sits at the bottom so cards in a row line up */
+.navidad-card-body > .btn {
   margin-top: auto;
-  padding-top: 0.5rem;
+}
+
+.navidad-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navidad-card-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-forest);
+  white-space: nowrap;
+}
+
+.buy-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.navidad .buy-note {
+  margin: 0 0 2rem;
+}
+
+.tree-match-next {
+  margin: 1rem 0 1.5rem;
+}
+
+.tree-match-next p {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.tree-match-next[hidden],
+.tree-match-next [hidden] {
+  display: none;
 }
 
 .navidad-teaser {
@@ -4512,5 +4548,226 @@ p:last-child {
   footer > .container {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+}
+
+/* ===== Products page on phones: a compact header, then a feed =====
+   Each product reads title, full-width photo, a few lines of description, price. */
+.feed-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+}
+
+.feed-more {
+  display: none;
+}
+
+/* Wide screens: a slim header (title left, links right), then the whole book
+   offer on the first screen: cover sized to the window, title, text and price beside it. */
+@media (min-width: 1025px) {
+  .product-title-section .container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 2rem;
+    text-align: left;
+  }
+
+  .product-quicklinks {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+  }
+
+  .product-detail {
+    padding-top: 2.5rem;
+  }
+
+  .product-detail .container {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1rem 4rem;
+    align-items: start;
+  }
+
+  .product-image {
+    grid-row: 1 / span 2;
+  }
+
+  .product-image img {
+    height: clamp(22rem, calc(100vh - 16rem), 40rem);
+    width: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  .product-text p:first-child {
+    margin-top: 0;
+  }
+}
+
+.navidad-card .feed-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (max-width: 768px) {
+  .product-title-section {
+    padding-top: 1.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .product-title-section h1 {
+    font-size: clamp(1.35rem, 7vw, 1.75rem);
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .product-title-section .product-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .product-quicklinks img {
+    display: none;
+  }
+
+  /* one row; scrolls sideways if a narrow phone can't fit all four */
+  .product-quicklinks {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    margin: 0.75rem -1rem 0;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .product-quicklinks a {
+    flex: none;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* centred when they fit, without clipping the first chip when they don't */
+  .product-quicklinks a:first-child {
+    margin-left: auto;
+  }
+
+  .product-quicklinks a:last-child {
+    margin-right: auto;
+  }
+
+  .product-detail {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* price, total and both buttons packed close together */
+  .product-text .product-price,
+  .product-text .product-total {
+    margin: 0.25rem 0 0;
+    line-height: 1.4;
+  }
+
+  .product-text .product-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .product-text .product-actions .btn {
+    flex: 1 1 auto;
+    margin-top: 0;
+    padding: 0.7rem 0.5rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .product-detail .container {
+    gap: 0.75rem;
+  }
+
+  .navidad-card h3 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .product-image {
+    margin: 0 -1rem;
+  }
+
+  .product-image img {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .feed-desc {
+    max-height: 4.8em; /* about three lines; the fade hides a half-cut line */
+    overflow: hidden;
+    line-height: 1.6;
+    -webkit-mask-image: linear-gradient(#000 50%, transparent);
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+
+  .feed-desc.is-open {
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .feed-desc p {
+    margin: 0 0 0.6rem;
+    line-height: inherit;
+  }
+
+  .feed-more {
+    display: block;
+    align-self: flex-start;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-sage-dark);
+    cursor: pointer;
+  }
+
+  /* the card drops its box so the photo can run edge to edge, with the name above it */
+  .navidad-grid {
+    gap: 2.5rem;
+  }
+
+  .navidad-card {
+    gap: 0.6rem;
+    overflow: visible;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .navidad-card-body {
+    display: contents;
+  }
+
+  /* name, price and contents go above the photo */
+  .navidad-card-head {
+    order: -2;
+  }
+
+  .navidad-card > .navidad-card-body > .navidad-card-includes:nth-child(2) {
+    order: -1;
+  }
+
+  .navidad-card img {
+    width: calc(100% + 2rem);
+    max-width: none;
+    margin: 0 -1rem;
+  }
+
+  .navidad-card .feed-desc p {
+    margin: 0;
   }
 }

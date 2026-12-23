@@ -218,12 +218,25 @@
       node.appendChild(img);
     }
     var body = el('div', 'navidad-card-body');
-    body.appendChild(el('h3', null, product.name));
-    body.appendChild(el('p', 'navidad-card-tagline', product.tagline));
-    body.appendChild(el('p', null, product.description));
-    if (product.includes) body.appendChild(el('p', 'navidad-card-includes', 'Incluye: ' + product.includes));
+    // Name and price first, then what is inside: the two things a buyer needs before reading on.
+    var prices = product.variants.map(function (variant) { return variant.priceCents; });
+    var lowest = Math.min.apply(null, prices);
+    var head = el('div', 'navidad-card-head');
+    head.appendChild(el('h3', null, product.name));
+    head.appendChild(el('span', 'navidad-card-price', (Math.max.apply(null, prices) > lowest ? 'Desde ' : '') + cop(lowest)));
+    body.appendChild(head);
+    if (product.includes) body.appendChild(el('p', 'navidad-card-includes', product.includes));
+    // On phones this block shows a few lines and the "Ver más" button opens the rest (CSS + productos.html)
+    var desc = el('div', 'feed-desc');
+    desc.appendChild(el('p', 'navidad-card-tagline', product.tagline));
+    desc.appendChild(el('p', null, product.description));
+    body.appendChild(desc);
+    var more = el('button', 'feed-more', 'Ver más');
+    more.type = 'button';
+    more.setAttribute('data-more', '');
+    more.setAttribute('aria-expanded', 'false');
+    body.appendChild(more);
 
-    var price = el('p', 'product-price');
     var select = null;
     if (product.variants.length > 1) {
       select = el('select', 'navidad-card-variant');
@@ -258,20 +271,19 @@
     function chosen() {
       return product.variants.filter(function (v) { return !select || v.sku === select.value; })[0];
     }
-    function showPrice() { price.textContent = cop(chosen().priceCents); }
+    // The button carries the price of the chosen option, so price and action are read together.
+    var add = el('button', 'btn btn-primary');
+    add.type = 'button';
+    function showPrice() { add.textContent = 'Agregar al carrito · ' + cop(chosen().priceCents); }
     if (select) select.addEventListener('change', showPrice);
     showPrice();
-    body.appendChild(price);
-
-    var add = el('button', 'btn btn-primary', 'Agregar al carrito');
-    add.type = 'button';
     add.addEventListener('click', function () {
       var sku = chosen().sku;
       if (addon && addon.checked) cart[product.addon.sku] = (cart[product.addon.sku] || 0) + 1;
       setQty(sku, (cart[sku] || 0) + 1);
       track('Add To Cart', { type: sku, placement: 'navidad', amount: chosen().priceCents / 100 });
       add.textContent = 'Agregado ✓';
-      setTimeout(function () { add.textContent = 'Agregar al carrito'; }, 1200);
+      setTimeout(showPrice, 1200);
     });
     body.appendChild(add);
     node.appendChild(body);
