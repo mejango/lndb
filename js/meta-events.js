@@ -92,7 +92,10 @@
     if (!Array.isArray(sent)) sent = [];
     if (sent.indexOf(result.eventId) !== -1 || typeof window.lndbTrack !== 'function') return;
     try { localStorage.setItem(key, JSON.stringify(sent.concat(result.eventId).slice(-100))); } catch (_) {}
-    window.lndbTrack('Purchase Completed', { props: { amount: result.value, currency: result.currency, quantity: result.quantity } });
+    window.lndbTrack('Purchase Completed', {
+      props: { amount: result.value, currency: result.currency, quantity: result.quantity },
+      revenue: { amount: result.value, currency: result.currency }
+    });
   }
 
   async function verifyPurchase(attempt) {

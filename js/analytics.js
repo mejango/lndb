@@ -43,7 +43,13 @@
         props.tree = props.tree || LNDB.trees[treeKey].name;
         props.entry = new URLSearchParams(location.search).get('from') === 'quiz' ? 'quiz' : 'other';
       }
-      window.plausible(eventName, { props: props });
+      var payload = { props: props };
+      // Plausible revenue goals read the money from here, not from props.
+      var revenue = options && options.revenue;
+      if (revenue && Number.isFinite(revenue.amount) && typeof revenue.currency === 'string') {
+        payload.revenue = { amount: revenue.amount, currency: revenue.currency };
+      }
+      window.plausible(eventName, payload);
     } catch (_) { /* Analytics must never interrupt checkout, downloads, or forms. */ }
   };
 
