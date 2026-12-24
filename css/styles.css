@@ -4671,18 +4671,17 @@ p:last-child {
     line-height: 1.4;
   }
 
+  /* two full-width buttons, one under the other: side by side they overflow a phone */
   .product-text .product-actions {
-    flex-wrap: nowrap;
     gap: 0.5rem;
     margin-top: 0.75rem;
   }
 
   .product-text .product-actions .btn {
-    flex: 1 1 auto;
+    flex: 1 1 100%;
     margin-top: 0;
     padding: 0.7rem 0.5rem;
     text-align: center;
-    white-space: nowrap;
   }
 
   .product-detail .container {
@@ -4816,4 +4815,14 @@ p:last-child {
 
 .navidad-card-notify [hidden] {
   display: none;
+}
+
+/* ===== Christmas card (temporary section on the products page) ===== */
+.christmas-card .drawing-guide-image img {
+  max-width: 560px;
+  border-radius: var(--border-radius);
+}
+
+#tarjeta {
+  scroll-margin-top: 5rem;
 }

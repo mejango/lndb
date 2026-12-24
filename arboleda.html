@@ -383,7 +383,6 @@
         var members = grove.members;
         var N = members.length;
         var groundY = H * 0.82;
-        var baseTreeH = H * 0.55;
 
         // Ground line
         ctx.strokeStyle = 'rgba(126, 142, 109, 0.3)';
@@ -399,52 +398,73 @@
         var loaded = 0;
         var images = [];
 
+        // The tree files all share one square canvas so their relative sizes are right, which leaves
+        // a lot of empty margin around each tree. Find the painted part so the layout can use it.
+        function paintedBox(img) {
+          if (!img.naturalWidth) return { x: 0, y: 0, w: 0, h: 0 };
+          var size = 300;
+          var probe = document.createElement('canvas');
+          probe.width = probe.height = size;
+          var pctx = probe.getContext('2d');
+          pctx.drawImage(img, 0, 0, size, size);
+          var data = pctx.getImageData(0, 0, size, size).data;
+          var minX = size, minY = size, maxX = -1, maxY = -1;
+          for (var y = 0; y < size; y++) {
+            for (var x = 0; x < size; x++) {
+              if (data[(y * size + x) * 4 + 3] > 16) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          if (maxX < 0) return { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+          var kx = img.naturalWidth / size, ky = img.naturalHeight / size;
+          return { x: minX * kx, y: minY * ky, w: (maxX - minX + 1) * kx, h: (maxY - minY + 1) * ky };
+        }
+
         function onAllLoaded() {
-          // All proportional images share the same canvas size — uniform scale preserves natural proportions
-          var baseScale = baseTreeH / images[0].naturalHeight;
+          var boxes = images.map(paintedBox);
 
-          var dims = [];
+          // Trees stand side by side with their crowns slightly overlapping
+          var overlapFrac = 0.08;
+          var groupW = 0, tallest = 0;
           for (var j = 0; j < N; j++) {
-            var h = images[j].naturalHeight * baseScale;
-            var a = images[j].naturalWidth / images[j].naturalHeight;
-            dims.push({ w: h * a, h: h });
+            groupW += boxes[j].w;
+            if (j < N - 1) groupW -= Math.min(boxes[j].w, boxes[j + 1].w) * overlapFrac;
+            tallest = Math.max(tallest, boxes[j].h);
           }
+          if (!groupW || !tallest) return;
 
-          // Cluster trees by actual width with slight overlap
-          var overlapFrac = 0.12;
-          var totalW = 0;
-          for (var j = 0; j < N; j++) totalW += dims[j].w;
-          var overlapSum = 0;
-          for (var j = 0; j < N - 1; j++) {
-            overlapSum += Math.min(dims[j].w, dims[j + 1].w) * overlapFrac;
-          }
-          var groupW = totalW - overlapSum;
+          // One scale for every tree keeps their relative sizes; make it as large as the page allows.
+          // The top band stays free for the logo and the names.
+          var sc = Math.min(W * 0.92 / groupW, (groundY - 380) / tallest);
 
-          // Scale down if group exceeds canvas
-          var maxGroupW = W * 0.82;
-          var sc = groupW > maxGroupW ? maxGroupW / groupW : 1;
-
-          // Draw trees left-to-right, clustered
-          var startX = (W - groupW * sc) / 2;
-          var curX = startX;
+          var curX = (W - groupW * sc) / 2;
 
           for (var i = 0; i < N; i++) {
             var member = members[i];
             var img = images[i];
-            var treeW = dims[i].w * sc;
-            var treeH = dims[i].h * sc;
+            var box = boxes[i];
+            var treeW = box.w * sc;
+            var treeH = box.h * sc;
 
             var tx = curX;
             var ty = groundY - treeH;
             var cx = tx + treeW / 2;
 
-            ctx.drawImage(img, tx, ty, treeW, treeH);
+            if (box.w) ctx.drawImage(img, box.x, box.y, box.w, box.h, tx, ty, treeW, treeH);
 
-            // Name above tree
+            // Name above tree, shrunk to stay over its own tree
             var nameY = ty - 30;
+            var nameSize = 80;
             ctx.textAlign = 'center';
             ctx.fillStyle = '#3B4A3A';
-            ctx.font = '600 80px Mulish, system-ui, sans-serif';
+            do {
+              ctx.font = '600 ' + nameSize + 'px Mulish, system-ui, sans-serif';
+              nameSize -= 4;
+            } while (nameSize >= 48 && ctx.measureText(member.personName).width > treeW * 1.1);
             ctx.fillText(member.personName, cx, nameY);
 
             // Dotted connector line from name to tree top
@@ -463,8 +483,7 @@
 
             // Advance with overlap
             if (i < N - 1) {
-              var overlap = Math.min(dims[i].w, dims[i + 1].w) * overlapFrac * sc;
-              curX += treeW - overlap;
+              curX += treeW - Math.min(box.w, boxes[i + 1].w) * overlapFrac * sc;
             }
           }
 

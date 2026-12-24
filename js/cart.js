@@ -127,7 +127,7 @@
   function render() {
     var count = quote ? quote.quantity : 0;
     fab.hidden = !count;
-    fab.textContent = 'Carrito · ' + count;
+    fab.textContent = 'Carrito (' + count + ')';
     emptyEl.hidden = !!count;
     payBtn.hidden = totalsEl.hidden = !count;
     linesEl.textContent = '';
@@ -313,7 +313,7 @@
         return base.label
           ? variant.label + ' ' + cop(variant.priceCents)
           : variant.label + ': +' + cop(variant.priceCents - base.priceCents);
-      }).join(' · ')));
+      }).join(', ')));
     }
     var addon = null;
     if (product.addon) {
@@ -330,7 +330,7 @@
     // The button carries the price of the chosen option, so price and action are read together.
     var add = el('button', 'btn btn-primary');
     add.type = 'button';
-    function showPrice() { add.textContent = 'Agregar al carrito · ' + cop(chosen().priceCents); }
+    function showPrice() { add.textContent = 'Agregar al carrito (' + cop(chosen().priceCents) + ')'; }
     if (select) select.addEventListener('change', showPrice);
     showPrice();
     add.addEventListener('click', function () {
