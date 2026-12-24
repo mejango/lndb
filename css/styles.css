@@ -4684,6 +4684,19 @@ p:last-child {
     text-align: center;
   }
 
+  /* the same full-width buttons in the card, drawing guide and arboleda sections */
+  .drawing-guide-actions {
+    gap: 0.5rem;
+  }
+
+  .drawing-guide-actions .btn,
+  .arboleda-content .btn {
+    flex: 1 1 100%;
+    display: block;
+    padding: 0.7rem 0.5rem;
+    text-align: center;
+  }
+
   .product-detail .container {
     gap: 0.75rem;
   }
