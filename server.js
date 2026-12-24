@@ -92,7 +92,13 @@ const ML_GROUPS = {
   newsletter: '192259452343158031',
   quiz: '192259452631516863',
   checkout: '192259452881078128',
-  visita: '192259453129589778'
+  visita: '192259453129589778',
+  // "Avísame" on a sold-out product: one group per product, so each can be emailed when it is back.
+  'aviso-fruto': '207708563829687682',
+  'aviso-brote': '207708564093928844',
+  'aviso-ramas': '207708564366558626',
+  'aviso-arboleda': '207708564630799788',
+  'aviso-hoja': '207708564911818262'
 };
 
 // json for fetch calls, urlencoded for the no-JS <form> fallback on tree pages

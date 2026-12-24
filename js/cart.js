@@ -204,7 +204,8 @@
   }
 
   // ---- Product grid ----
-  // A sold-out product swaps its buy button for an email signup (the newsletter list).
+  // A sold-out product swaps its buy button for an email signup, kept in that product's own
+  // MailerLite group (ML_GROUPS in server.js needs an 'aviso-<id>' entry for each sold-out product).
   function notifyForm(product) {
     var form = el('form', 'navidad-card-notify');
     var id = 'notify-' + product.id;
@@ -227,14 +228,15 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (btn.disabled) return;
-      var props = { group: 'newsletter', placement: 'sold_out', type: product.id };
+      var group = 'aviso-' + product.id;
+      var props = { group: group, placement: 'sold_out', type: product.id };
       track('Signup Submitted', props);
       btn.disabled = true;
       msg.textContent = '';
       fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: input.value, group: 'newsletter' })
+        body: JSON.stringify({ email: input.value, group: group })
       }).then(function (r) {
         if (!r.ok) throw new Error('server');
         track('Newsletter Signup', props);
