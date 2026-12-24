@@ -1384,7 +1384,7 @@ p:last-child {
 }
 
 .contact-icon {
-  font-size: 1.3rem;
+  display: flex;
 }
 
 /* ===== FOOTER ===== */
@@ -4716,18 +4716,13 @@ p:last-child {
     box-shadow: none;
   }
 
+  /* closed: the first paragraph, whole. "Ver más" opens the rest. */
   .feed-desc {
-    max-height: 4.8em; /* about three lines; the fade hides a half-cut line */
-    overflow: hidden;
     line-height: 1.6;
-    -webkit-mask-image: linear-gradient(#000 50%, transparent);
-    mask-image: linear-gradient(#000 50%, transparent);
   }
 
-  .feed-desc.is-open {
-    max-height: none;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .feed-desc:not(.is-open) > :not(:first-child) {
+    display: none;
   }
 
   .feed-desc p {
@@ -4785,13 +4780,10 @@ p:last-child {
 }
 
 /* ===== Sold-out products ===== */
-.navidad-card-badge {
-  padding: 0.2rem 0.7rem;
-  border-radius: 50px;
-  background-color: var(--color-forest);
-  color: var(--color-text-light);
-  font-size: 0.8rem;
-  font-weight: 700;
+/* plain text where the price was: every set is sold out, so a badge would mark nothing */
+.navidad-card-soldout {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
   white-space: nowrap;
 }
 
@@ -4804,14 +4796,13 @@ p:last-child {
   padding-top: 0.5rem;
 }
 
-.navidad-card-notify label,
 .navidad-card-notify p {
   flex: 1 0 100%;
   margin: 0;
 }
 
-.navidad-card-notify label {
-  font-weight: 600;
+.navidad-card-notify p:empty {
+  display: none;
 }
 
 .navidad-card-notify input {

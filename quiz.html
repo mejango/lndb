@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Qué árbol eres? — Los Nombres del Bosque</title>
+  <title>¿Qué árbol eres? | Los Nombres del Bosque</title>
   <meta name="description" content="Descubre qué árbol colombiano eres. Un quiz poético basado en el libro Los Nombres del Bosque.">
-  <meta property="og:title" content="¿Qué árbol eres? — Los Nombres del Bosque">
+  <meta property="og:title" content="¿Qué árbol eres? | Los Nombres del Bosque">
   <meta property="og:description" content="Descubre qué árbol colombiano eres.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logos/favicon.png">
@@ -417,7 +417,7 @@
             var file = new File([blob], 'mi-arbol.png', { type: 'image/png' });
             var shareData = {
               title: title,
-              text: title + ' — Los Nombres del Bosque',
+              text: title + ' | Los Nombres del Bosque',
               files: [file]
             };
             if (navigator.canShare(shareData)) {
@@ -426,7 +426,7 @@
               // Share without file
               navigator.share({
                 title: title,
-                text: title + ' — Los Nombres del Bosque',
+                text: title + ' | Los Nombres del Bosque',
                 url: window.location.href
               }).then(function () { window.lndbTrack('Share Result', { props: { method: 'native_link', outcome: 'shared', tree: tree.name } }); }).catch(function (err) { window.lndbTrack('Share Result', { props: { method: 'native_link', outcome: err.name === 'AbortError' ? 'cancelled' : 'error', tree: tree.name } }); });
             }

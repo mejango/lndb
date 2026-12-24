@@ -6,7 +6,7 @@
   <title>Los Nombres del Bosque</title>
   <meta name="description" content="Encuentros con árboles que caminan. Descubre el bosque colombiano a través de historias que conectan naturaleza y alma.">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logos/favicon.png">
-  <link rel="stylesheet" href="css/styles.css?v=cart11">
+  <link rel="stylesheet" href="css/styles.css?v=feed11">
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -84,7 +84,7 @@
         <p>Creemos que, una vez esos árboles te muestran su manera de ver la vida, te transforman. Una vez los conoces, los amas. Una vez los amas, los cuidas.</p>
         <p class="welcome">Bienvenidos a este bosque.</p>
         <div class="newsletter-signup">
-          <p class="newsletter-label">Recibe semillas del bosque en tu correo</p>
+          <p class="newsletter-label">Recibe nuestras novedades por correo</p>
           <form class="newsletter-form" action="/api/subscribe" method="POST">
             <input type="text" class="newsletter-input" name="name" placeholder="Tu nombre" required aria-label="Tu nombre" aria-required="true">
             <input type="email" class="newsletter-input" name="email" placeholder="tu@correo.com" required aria-label="Tu correo electrónico" aria-required="true">
@@ -95,33 +95,6 @@
             <p class="newsletter-label">Ahora descubre qué árbol eres:</p>
             <a href="/quiz" class="newsletter-quiz-btn">Identificar mi árbol</a>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOREST GRID -->
-  <section class="forest-grid-section">
-    <div class="container">
-      <h2 class="forest-grid-title">Los dieciséis árboles</h2>
-      <p class="forest-subtitle">Cada uno con su propia alma, su propia manera de amar, de brillar, de resistir.</p>
-      <div class="forest-grid" id="forest-grid"></div>
-    </div>
-  </section>
-
-  <!-- NAVIDAD TEASER -->
-  <section class="book-section navidad-teaser">
-    <div class="container">
-      <div class="book-image">
-        <img src="assets/navidad/arboleda-800.webp" srcset="assets/navidad/arboleda-800.webp 800w, assets/navidad/arboleda-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 540px" alt="Libro Los Nombres del Bosque con tres spreads de Verde Salvia en una caja de madera" loading="lazy" width="800" height="935">
-      </div>
-      <div class="book-content">
-        <h2>Un bosque para regalar</h2>
-        <p class="book-subtitle">Un libro y tres sabores, con Taller Verde Salvia</p>
-        <p>Juntamos dos formas de decir gracias: un libro ilustrado donde los árboles se parecen mucho a las personas que amamos, y tres spreads que convierten en sabor a tres de esos árboles: el mango, el tamarindo y el cacao.</p>
-        <p>Para leer, probar y compartir con quienes ya reconociste en el bosque. Agotados por ahora: déjanos tu correo y te avisamos cuando vuelvan.</p>
-        <div class="product-actions">
-          <a href="/productos#navidad" class="btn btn-primary" data-track-event="CTA Click" data-track-type="navidad" data-track-placement="home_teaser">Ver los paquetes</a>
         </div>
       </div>
     </div>
@@ -139,20 +112,39 @@
         <p>En este bosque de páginas encontrarás dieciséis árboles que habitan en Colombia, cada uno con alma propia.</p>
         <p>Sus raíces, sus ramas y sus frutos te hablarán como si fueran personas...</p>
         <p>Quizá reconozcas en ellos a alguien que amas. Quizá te reconozcas a ti. Abre este libro, nómbralos, dibújate, y deja que crezca tu propia arboleda del corazón.</p>
-        <p class="product-price">$80.000 <span class="product-price-detail">+ envío $18.000</span>
-          <span class="qty-stepper" data-qty-stepper>
-            <button type="button" class="qty-stepper-btn" data-qty-minus aria-label="Disminuir cantidad">−</button>
-            <span class="qty-stepper-value" data-qty-value>1</span>
-            <button type="button" class="qty-stepper-btn" data-qty-plus aria-label="Aumentar cantidad">+</button>
-          </span>
-          <a href="#" class="discount-toggle" onclick="this.style.display='none';this.nextElementSibling.style.display='';this.nextElementSibling.querySelector('input').focus();return false">Tengo un código</a><span class="discount-field" style="display:none"><input type="text" data-discount-code placeholder="Código de descuento" class="discount-input" aria-label="Código de descuento"></span>
-        </p>
-        <p class="product-total" data-product-total><span class="product-total-label">Total:</span>$98.000</p>
+        <p class="product-price">$80.000 <span class="product-price-detail">+ envío $18.000 por pedido</span></p>
         <div class="product-actions">
-          <button class="btn btn-primary" data-checkout id="book-cta">Comprar libro</button>
-          <a href="/productos" class="btn btn-outline">Más información</a>
+          <button type="button" class="btn btn-primary" data-add-to-cart="libro" data-price="80000">Agregar al carrito ($80.000)</button>
+          <a href="/productos#libro" class="btn btn-outline">Más información</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- NAVIDAD TEASER -->
+  <section class="book-section navidad-teaser">
+    <div class="container">
+      <div class="book-image">
+        <img src="assets/navidad/arboleda-800.webp" srcset="assets/navidad/arboleda-800.webp 800w, assets/navidad/arboleda-1600.webp 1600w" sizes="(max-width: 768px) 90vw, 540px" alt="Libro Los Nombres del Bosque con tres spreads de Verde Salvia en una caja de madera" loading="lazy" width="800" height="935">
+      </div>
+      <div class="book-content">
+        <h2>Un bosque para regalar</h2>
+        <p class="book-subtitle">Un libro y tres sabores, con Taller Verde Salvia</p>
+        <p>Juntamos dos formas de decir gracias: un libro ilustrado donde los árboles se parecen mucho a las personas que amamos, y tres spreads que convierten en sabor a tres de esos árboles: el mango, el tamarindo y el cacao.</p>
+        <p>Para leer, probar y compartir con quienes ya reconociste en el bosque. Agotados por ahora.</p>
+        <div class="product-actions">
+          <a href="/productos#navidad" class="btn btn-primary" data-track-event="CTA Click" data-track-type="navidad" data-track-placement="home_teaser">Avísame cuando vuelvan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOREST GRID -->
+  <section class="forest-grid-section">
+    <div class="container">
+      <h2 class="forest-grid-title">Los dieciséis árboles</h2>
+      <p class="forest-subtitle">Cada uno con su propia alma, su propia manera de amar, de brillar, de resistir.</p>
+      <div class="forest-grid" id="forest-grid"></div>
     </div>
   </section>
 
@@ -177,14 +169,11 @@
   <script src="js/trees.js"></script>
   <script src="js/meta-events.js?v=meta1"></script>
   <script src="js/analytics.js?v=meta1"></script>
-  <script src="js/components.js?v=cta1"></script>
+  <script src="js/components.js?v=cta8"></script>
   <script src="https://checkout.wompi.co/widget.js"></script>
   <script src="js/checkout.js?v=cart4"></script>
   <script>
     // CTA tracking
-    document.getElementById('book-cta').addEventListener('click', function () {
-      window.lndbTrack('CTA Click', { props: { type: 'book', source: 'homepage', placement: 'book' } });
-    });
     document.querySelector('.tree-quiz .btn-outline').addEventListener('click', function () {
       window.lndbTrack('CTA Click', { props: { type: 'quiz', source: 'homepage', placement: 'quiz' } });
     });

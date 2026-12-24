@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crea tu arboleda — Los Nombres del Bosque</title>
+  <title>Crea tu arboleda | Los Nombres del Bosque</title>
   <meta name="description" content="Elige los árboles que representan a las personas que amas y crea tu propia arboleda del corazón.">
-  <meta property="og:title" content="Crea tu arboleda — Los Nombres del Bosque">
+  <meta property="og:title" content="Crea tu arboleda | Los Nombres del Bosque">
   <meta property="og:description" content="Crea tu propia arboleda del corazón con los árboles del bosque.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logos/favicon.png">
@@ -114,6 +114,7 @@
             <div class="ag-preview-actions">
               <button id="ag-update-btn" class="btn btn-secondary">Actualizar imagen</button>
               <button id="ag-download-btn" class="btn btn-primary">Descargar imagen</button>
+              <button id="ag-pdf-btn" class="btn btn-secondary">Descargar PDF</button>
               <a id="ag-print-btn" class="btn btn-secondary ag-print-btn" href="#" target="_blank" rel="noopener">Pedir versión impresa</a>
             </div>
             <button id="ag-back-btn" class="ag-back-btn">&larr; Editar arboleda</button>
@@ -129,7 +130,7 @@
   <script src="js/trees.js"></script>
   <script src="js/meta-events.js?v=meta1"></script>
   <script src="js/analytics.js?v=meta1"></script>
-  <script src="js/components.js?v=cta1"></script>
+  <script src="js/components.js?v=cta8"></script>
   <script>
     (function () {
       'use strict';
@@ -320,7 +321,7 @@
             '<img src="assets/images/trees/thumb/' + tree.illustration.replace('.png', '.webp') + '" alt="' + tree.name + '" class="ag-member-thumb" width="48" height="48">' +
             '<div class="ag-member-info">' +
               '<span class="ag-member-name"></span>' +
-              '<span class="ag-member-tree">' + tree.name + ' — ' + tree.blurb + (member.isCreator ? ' (tú)' : '') + '</span>' +
+              '<span class="ag-member-tree">' + tree.name + ', ' + tree.blurb + (member.isCreator ? ' (tú)' : '') + '</span>' +
             '</div>' +
             '<button class="ag-member-remove" data-index="' + i + '">&times;</button>';
           card.querySelector('.ag-member-name').textContent = member.personName;
@@ -571,14 +572,52 @@
         }, 'image/png');
       }
 
-      function fallbackDownload(blob) {
+      // A one-page letter-size PDF (landscape) holding the canvas as a JPEG, for printing.
+      // ponytail: written by hand, no PDF library; a JPEG in a PDF needs only these five objects.
+      function pdfFromJpeg(jpg, w, h) {
+        var PW = 792, PH = 612, ih = Math.round(PW * h / w), enc = new TextEncoder();
+        var parts = [], offsets = [], pos = 0;
+        function put(x) { var b = typeof x === 'string' ? enc.encode(x) : new Uint8Array(x); parts.push(b); pos += b.length; }
+        function obj(n, body) { offsets[n] = pos; put(n + ' 0 obj\n' + body + '\nendobj\n'); }
+        // cream page, then the picture across the full width, centred top to bottom
+        var draw = '0.961 0.929 0.878 rg 0 0 ' + PW + ' ' + PH + ' re f q ' + PW + ' 0 0 ' + ih + ' 0 ' + ((PH - ih) / 2) + ' cm /Im0 Do Q';
+        put('%PDF-1.4\n');
+        obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+        obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+        obj(3, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+        offsets[4] = pos;
+        put('4 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + w + ' /Height ' + h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.byteLength + ' >>\nstream\n');
+        put(jpg);
+        put('\nendstream\nendobj\n');
+        obj(5, '<< /Length ' + draw.length + ' >>\nstream\n' + draw + '\nendstream');
+        var xref = pos;
+        put('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(function (n) {
+          return ('0000000000' + offsets[n]).slice(-10) + ' 00000 n \n';
+        }).join('') + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+        return new Blob(parts, { type: 'application/pdf' });
+      }
+
+      function downloadPdf() {
+        canvas.toBlob(function (blob) {
+          if (!blob) {
+            window.lndbTrack('Arboleda Export Result', { props: { member_count: grove.members.length, method: 'pdf_download', outcome: 'error', reason: 'image_generation' } });
+            alert('No se pudo generar el PDF. Intenta de nuevo.');
+            return;
+          }
+          blob.arrayBuffer().then(function (jpg) {
+            fallbackDownload(pdfFromJpeg(jpg, canvas.width, canvas.height), 'mi-arboleda.pdf', 'pdf_download');
+          });
+        }, 'image/jpeg', 0.92);
+      }
+
+      function fallbackDownload(blob, name, method) {
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = 'mi-arboleda.png';
+        a.download = name || 'mi-arboleda.png';
         document.body.appendChild(a);
         a.click();
-        window.lndbTrack('Arboleda Export Result', { props: { member_count: grove.members.length, method: 'image_download', outcome: 'download_started' } });
+        window.lndbTrack('Arboleda Export Result', { props: { member_count: grove.members.length, method: method || 'image_download', outcome: 'download_started' } });
         document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
       }
@@ -649,6 +688,7 @@
         printBtn.href = buildWhatsAppLink();
       });
 
+      document.getElementById('ag-pdf-btn').addEventListener('click', downloadPdf);
       downloadBtn.addEventListener('click', function () {
         downloadCanvas();
         if (typeof plausible !== 'undefined') window.lndbTrack('Arboleda Download', { props: { member_count: grove.members.length, outcome: 'intent' } });

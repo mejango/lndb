@@ -209,7 +209,8 @@
   function notifyForm(product) {
     var form = el('form', 'navidad-card-notify');
     var id = 'notify-' + product.id;
-    var label = el('label', null, 'Déjanos tu correo y te avisamos cuando vuelva.');
+    // the section already says they are sold out; the label is for screen readers only
+    var label = el('label', 'sr-only', 'Tu correo, para avisarte cuando vuelva ' + product.name);
     label.htmlFor = id;
     var input = el('input');
     input.id = id;
@@ -242,7 +243,7 @@
         track('Newsletter Signup', props);
         input.hidden = true;
         btn.hidden = true;
-        label.textContent = 'Listo. Te escribiremos cuando ' + product.name + ' vuelva.';
+        msg.textContent = 'Listo. Te escribiremos cuando ' + product.name + ' vuelva.';
       }).catch(function () {
         track('Signup Error', Object.assign({ reason: 'request_failed' }, props));
         btn.disabled = false;
@@ -272,7 +273,7 @@
     var head = el('div', 'navidad-card-head');
     head.appendChild(el('h3', null, product.name));
     head.appendChild(product.soldOut
-      ? el('span', 'navidad-card-badge', 'Agotado')
+      ? el('span', 'navidad-card-soldout', 'Agotado')
       : el('span', 'navidad-card-price', (Math.max.apply(null, prices) > lowest ? 'Desde ' : '') + cop(lowest)));
     body.appendChild(head);
     if (product.includes) body.appendChild(el('p', 'navidad-card-includes', product.includes));
