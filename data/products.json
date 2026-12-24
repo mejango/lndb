@@ -13,6 +13,7 @@
   },
   {
     "id": "fruto",
+    "soldOut": true,
     "name": "Fruto",
     "tagline": "Cada árbol tiene algo distinto para compartir.",
     "description": "Tres sabores que cuentan tres maneras de ser: la generosidad del mango, la autenticidad del tamarindo y la sabiduría del cacao. Un regalo para celebrar todo lo que las personas especiales aportan a nuestra vida.",
@@ -25,6 +26,7 @@
   },
   {
     "id": "brote",
+    "soldOut": true,
     "name": "Brote",
     "tagline": "Hay personas que nos ayudan a crecer desde adentro.",
     "description": "Como el cacao, profundo y reconfortante, hay personas que parecen saber qué necesitamos en cada momento. Un regalo para agradecer a quienes nos nutren, nos cuidan y nos ayudan a encontrar nuestro equilibrio.",
@@ -36,6 +38,7 @@
   },
   {
     "id": "ramas",
+    "soldOut": true,
     "name": "Ramas",
     "tagline": "Cada rama crece a su manera, pero todas forman parte del mismo árbol.",
     "description": "El mango nos recuerda a quienes dan sin medir; el tamarindo, a quienes son auténticos e irrepetibles. Dos maneras diferentes de querer que hacen más rico y diverso nuestro bosque de afectos.",
@@ -48,6 +51,7 @@
   },
   {
     "id": "arboleda",
+    "soldOut": true,
     "name": "Arboleda",
     "tagline": "Solos somos árboles. Juntos somos bosque.",
     "description": "La generosidad del mango, la autenticidad del tamarindo y la sabiduría del cacao se encuentran en un regalo que celebra las distintas maneras de querer, cuidar y acompañar. Porque cada persona nos ofrece algo único y juntas hacen de nuestra vida un bosque.",
@@ -60,6 +64,7 @@
   },
   {
     "id": "hoja",
+    "soldOut": true,
     "name": "Hoja",
     "addon": "bolsa-regalo",
     "tagline": "A veces, un pequeño gesto dice mucho.",

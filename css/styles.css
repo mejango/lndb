@@ -4771,3 +4771,49 @@ p:last-child {
     margin: 0;
   }
 }
+
+/* ===== Sold-out products ===== */
+.navidad-card-badge {
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  background-color: var(--color-forest);
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* an email signup where the buy button was, pinned to the card's bottom */
+.navidad-card-notify {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.navidad-card-notify label,
+.navidad-card-notify p {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+.navidad-card-notify label {
+  font-weight: 600;
+}
+
+.navidad-card-notify input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 50px;
+  background-color: #fff;
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.navidad-card-notify [hidden] {
+  display: none;
+}

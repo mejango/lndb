@@ -204,6 +204,52 @@
   }
 
   // ---- Product grid ----
+  // A sold-out product swaps its buy button for an email signup (the newsletter list).
+  function notifyForm(product) {
+    var form = el('form', 'navidad-card-notify');
+    var id = 'notify-' + product.id;
+    var label = el('label', null, 'Déjanos tu correo y te avisamos cuando vuelva.');
+    label.htmlFor = id;
+    var input = el('input');
+    input.id = id;
+    input.type = 'email';
+    input.required = true;
+    input.placeholder = 'tu@correo.com';
+    input.autocomplete = 'email';
+    var btn = el('button', 'btn btn-primary', 'Avísame');
+    btn.type = 'submit';
+    var msg = el('p', 'navidad-card-includes');
+    msg.setAttribute('role', 'status');
+    form.appendChild(label);
+    form.appendChild(input);
+    form.appendChild(btn);
+    form.appendChild(msg);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var props = { group: 'newsletter', placement: 'sold_out', type: product.id };
+      track('Signup Submitted', props);
+      btn.disabled = true;
+      msg.textContent = '';
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.value, group: 'newsletter' })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('server');
+        track('Newsletter Signup', props);
+        input.hidden = true;
+        btn.hidden = true;
+        label.textContent = 'Listo. Te escribiremos cuando ' + product.name + ' vuelva.';
+      }).catch(function () {
+        track('Signup Error', Object.assign({ reason: 'request_failed' }, props));
+        btn.disabled = false;
+        msg.textContent = 'No pudimos guardar tu correo. Intenta de nuevo.';
+      });
+    });
+    return form;
+  }
+
   function card(product) {
     var node = el('article', 'navidad-card');
     if (product.image) {
@@ -223,7 +269,9 @@
     var lowest = Math.min.apply(null, prices);
     var head = el('div', 'navidad-card-head');
     head.appendChild(el('h3', null, product.name));
-    head.appendChild(el('span', 'navidad-card-price', (Math.max.apply(null, prices) > lowest ? 'Desde ' : '') + cop(lowest)));
+    head.appendChild(product.soldOut
+      ? el('span', 'navidad-card-badge', 'Agotado')
+      : el('span', 'navidad-card-price', (Math.max.apply(null, prices) > lowest ? 'Desde ' : '') + cop(lowest)));
     body.appendChild(head);
     if (product.includes) body.appendChild(el('p', 'navidad-card-includes', product.includes));
     // On phones this block shows a few lines and the "Ver más" button opens the rest (CSS + productos.html)
@@ -236,6 +284,12 @@
     more.setAttribute('data-more', '');
     more.setAttribute('aria-expanded', 'false');
     body.appendChild(more);
+
+    if (product.soldOut) {
+      body.appendChild(notifyForm(product));
+      node.appendChild(body);
+      return node;
+    }
 
     var select = null;
     if (product.variants.length > 1) {
