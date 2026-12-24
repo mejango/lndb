@@ -326,7 +326,6 @@
           });
 
           checkoutContext.step = 'payment';
-          var purchaseTracked = false;
           checkout.open(function (result) {
             var tx = result && result.transaction;
             var status = tx && ['APPROVED', 'DECLINED', 'VOIDED', 'ERROR', 'PENDING'].includes(tx.status) ? tx.status : 'closed';
@@ -336,10 +335,7 @@
             if (tx && tx.status === 'APPROVED') {
               if (window.lndbRememberTransaction) window.lndbRememberTransaction(tx.id);
               if (cart) { try { localStorage.removeItem('lndb-cart'); } catch (_) {} }
-              if (paymentProps.type !== 'test' && !purchaseTracked) {
-                purchaseTracked = true;
-                track('Purchase Completed', { props: paymentProps });
-              }
+              // 'Purchase Completed' is sent from /exito once the server confirms the payment (js/meta-events.js).
               window.location.href = data.redirectUrl + '?ref=' + data.reference;
             }
           });

@@ -82,6 +82,19 @@
     }
   }
 
+  // Site analytics (Plausible) purchase, once per order. It is sent from the thank-you page
+  // because Wompi sends the buyer there itself, so the payment widget's callback on the
+  // shop page never gets to run.
+  function trackSitePurchase(result) {
+    var key = 'lndb-site-purchases';
+    var sent = [];
+    try { sent = JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) {}
+    if (!Array.isArray(sent)) sent = [];
+    if (sent.indexOf(result.eventId) !== -1 || typeof window.lndbTrack !== 'function') return;
+    try { localStorage.setItem(key, JSON.stringify(sent.concat(result.eventId).slice(-100))); } catch (_) {}
+    window.lndbTrack('Purchase Completed', { props: { amount: result.value, currency: result.currency, quantity: result.quantity } });
+  }
+
   async function verifyPurchase(attempt) {
     if (local) return;
     try {
@@ -97,7 +110,10 @@
         return;
       }
       var result = await response.json();
-      if (result.verified) trackVerifiedPurchase(result);
+      if (result.verified) {
+        trackVerifiedPurchase(result);
+        trackSitePurchase(result);
+      }
       else if (result.pending && attempt < 5) setTimeout(function () { verifyPurchase(attempt + 1); }, 5000);
     } catch (_) { /* Verification and tracking never block the confirmation page. */ }
   }

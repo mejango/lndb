@@ -9,7 +9,7 @@
   <meta property="og:description" content="Descubre qué árbol colombiano eres.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/logos/favicon.png">
-  <link rel="stylesheet" href="css/styles.css?v=cart11">
+  <link rel="stylesheet" href="css/styles.css?v=feed6">
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -78,6 +78,13 @@
             </picture>
           </div>
           <p class="quiz-result-description" id="result-tree-desc"></p>
+
+          <!-- From the result to the shop -->
+          <div class="tree-match-next">
+            <p id="result-shop-text"></p>
+            <a href="/productos#libro" class="btn btn-primary" data-track-event="CTA Click" data-track-type="quiz_book" data-track-placement="quiz_result">Ver el libro</a>
+            <a href="/productos#navidad" class="btn btn-outline" id="result-shop-flavor" data-track-event="CTA Click" data-track-type="quiz_flavor" data-track-placement="quiz_result">Probar su sabor</a>
+          </div>
 
           <!-- Email form — primary CTA position -->
           <div class="tree-email" style="margin-top: 2rem;">
@@ -281,6 +288,11 @@
         document.getElementById('result-tree-img').src = 'assets/images/trees/' + tree.illustration;
         document.getElementById('result-tree-img').alt = tree.name;
         document.getElementById('result-tree-desc').textContent = descriptions[winner];
+
+        // Every tree has its page in the book; three also come in a jar.
+        var hasFlavor = ['mango', 'tamarindo', 'cacao'].indexOf(winner) !== -1;
+        document.getElementById('result-shop-text').textContent = tree.name + ' tiene su página en el libro' + (hasFlavor ? ', y su sabor en un frasco.' : '.');
+        document.getElementById('result-shop-flavor').hidden = !hasFlavor;
 
         // Set up listen link
         listenBtn.href = '/arboles/' + tree.slug + '?from=quiz';
